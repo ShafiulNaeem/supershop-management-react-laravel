@@ -179,6 +179,8 @@ Then set `APP_URL=https://shop.example.com` and run `php artisan config:cache`. 
 
 Do these steps on **each** counter PC. The settings are stored in that PC's browser.
 
+For a step-by-step guide in Bangla, with troubleshooting for each device, see [HARDWARE-SETUP.md](HARDWARE-SETUP.md).
+
 1. Use Google Chrome. Bookmark the shop address, or install it as an app (⋮ › Cast, save and share › Install page as app).
 2. **Barcode scanner**: plug it in. USB scanners act as a keyboard, so nothing needs installing. Test it in *Printers & scanner › Barcode scanner*.
 3. **Silent printing**: install **QZ Tray** from https://qz.io/download and start it. Open *Printers & scanner*, choose "Allow" and tick "Remember this decision" when QZ asks. Then:
