@@ -1,0 +1,338 @@
+@import 'tailwindcss';
+
+/* `dark:` follows the toggle (the .dark class on <html>), not the computer's setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Navy & gold theme, ported from the Vannee HMS console (encoderit/hms frontend-next/src/styles/index.css).
+ * Both modes share HMS's fonts, sizes and component styles; only the colours change.
+ *
+ *   HMS token        here
+ *   --navy-deep      page            (behind everything)
+ *   --card           card            (panels; .surface adds the HMS gradient)
+ *   --navy3          raised          (plain buttons)
+ *   --navy2          slate-100       (table header, popovers)
+ *   --border         slate-200       (the gold line)
+ *   --cream          slate-900       (body text)
+ *   --muted          slate-500       (labels, secondary text)
+ *   --gold / gold2   brand-500 / brand-700
+ *   --brand-navy     ink             (text on gold)
+ *   --red/green/blue/orange/purple   red / emerald / blue / amber / violet
+ *
+ * LIGHT (here): a white page with the HMS sand tints for lines, headers and fields; the sidebar stays navy (.side-scope).
+ * DARK (.dark): the HMS navy colours. Dark is the default; index.html applies the saved choice.
+ */
+@theme {
+  --font-sans: 'Poppins', 'Hind Siliguri', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-title: 'Iceberg', 'Poppins', ui-sans-serif, system-ui, sans-serif;
+
+  --color-page: #ffffff;
+  --color-card: #ffffff;
+  --color-ink: #004071;
+  --color-raised: #e8dcc4;
+  --color-field: #ffffff;
+  /* The sidebar is navy in both modes. */
+  --color-side-900: #083055;
+  --color-side-950: #031d34;
+
+  --color-slate-50: #f5eee1;
+  --color-slate-100: #f0e6d4;
+  --color-slate-200: #e1d2bb;
+  --color-slate-300: #d8c5a8;
+  --color-slate-400: #a08c72;
+  --color-slate-500: #6b5a45;
+  --color-slate-600: #57493a;
+  --color-slate-700: #2a3d52;
+  --color-slate-800: #1a3149;
+  --color-slate-900: #102a43;
+  --color-slate-950: #0a1f33;
+
+  --color-brand-50: #f6eddf;
+  --color-brand-100: #efe1ca;
+  --color-brand-200: #e2cba7;
+  --color-brand-300: #cdab80;
+  --color-brand-400: #b8915f;
+  --color-brand-500: #a77f4e;
+  --color-brand-600: #a77f4e;
+  --color-brand-700: #8f6a3f;
+  --color-brand-800: #74552f;
+  --color-brand-900: #5c4325;
+  --color-brand-950: #3a2a17;
+
+  --color-red-50: #f7dfd9;
+  --color-red-100: #f2d0c9;
+  --color-red-200: #ecc0b8;
+  --color-red-300: #df8f86;
+  --color-red-400: #d36460;
+  --color-red-500: #c73e3e;
+  --color-red-600: #c73e3e;
+  --color-red-700: #b33636;
+  --color-red-800: #962d2d;
+  --color-red-900: #7a2525;
+  --color-rose-50: #f7dfd9;
+  --color-rose-100: #f2d0c9;
+  --color-rose-400: #d36460;
+  --color-rose-500: #c73e3e;
+  --color-rose-600: #c73e3e;
+  --color-rose-700: #b33636;
+  --color-rose-800: #962d2d;
+
+  --color-emerald-50: #dce9dc;
+  --color-emerald-400: #188657;
+  --color-emerald-500: #188657;
+  --color-emerald-600: #188657;
+  --color-emerald-700: #14714a;
+
+  --color-blue-50: #e1e8e5;
+  --color-blue-100: #d3e0e0;
+  --color-blue-200: #b9cfd3;
+  --color-blue-400: #397c91;
+  --color-blue-500: #397c91;
+  --color-blue-600: #397c91;
+  --color-blue-700: #30697b;
+  --color-blue-800: #285766;
+  --color-sky-50: #e1e8e5;
+  --color-sky-700: #30697b;
+
+  --color-amber-50: #f2e4d4;
+  --color-amber-100: #ecd8c0;
+  --color-amber-200: #e0c4a2;
+  --color-amber-400: #a96322;
+  --color-amber-500: #a96322;
+  --color-amber-600: #a96322;
+  --color-amber-700: #94561d;
+  --color-amber-800: #7d4918;
+  --color-amber-900: #663b14;
+  --color-orange-50: #f2e4d4;
+  --color-orange-500: #a96322;
+  --color-orange-700: #94561d;
+
+  --color-violet-50: #eae0ea;
+  --color-violet-400: #7347b0;
+  --color-violet-500: #7347b0;
+  --color-violet-600: #7347b0;
+  --color-violet-700: #633d98;
+
+  --surface-gradient: linear-gradient(145deg, #ffffff, #fdfaf5);
+  --surface-shadow: 0 10px 28px rgba(94, 70, 40, 0.07);
+  --page-gradient: radial-gradient(circle at 82% -10%, rgba(195, 153, 107, 0.07), transparent 34rem);
+}
+
+/* Dark: HMS navy. The sidebar uses these colours in light mode too (.side-scope), so it stays navy. */
+.dark {
+  color-scheme: dark;
+}
+
+.dark,
+.side-scope {
+
+  --color-page: #021526;
+  --color-card: #052440;
+  --color-raised: #0e4372;
+  --color-field: #03203a;
+  --color-side-900: #083055;
+  --color-side-950: #031d34;
+
+  --color-slate-50: #03203a;
+  --color-slate-100: #083055;
+  --color-slate-200: #2f3e49;
+  --color-slate-300: #3a464d;
+  --color-slate-400: #6b87a3;
+  --color-slate-500: #8ba6bf;
+  --color-slate-600: #b3c2d0;
+  --color-slate-700: #d9d6ce;
+  --color-slate-800: #ebe6dc;
+  --color-slate-900: #f5f0e8;
+  --color-slate-950: #fbf8f2;
+
+  --color-brand-50: #183044;
+  --color-brand-100: #24384a;
+  --color-brand-200: #3a4651;
+  --color-brand-300: #e7c9a3;
+  --color-brand-400: #dcb488;
+  --color-brand-500: #c3996b;
+  --color-brand-600: #c3996b;
+  --color-brand-700: #dcb488;
+  --color-brand-800: #e7c9a3;
+  --color-brand-900: #f0dcc0;
+  --color-brand-950: #f8eedf;
+
+  --color-red-50: #262b43;
+  --color-red-100: #302c45;
+  --color-red-200: #4a3349;
+  --color-red-300: #ec8a8a;
+  --color-red-400: #e66a6a;
+  --color-red-500: #e05252;
+  --color-red-600: #e05252;
+  --color-red-700: #e86b6b;
+  --color-red-800: #f08f8f;
+  --color-red-900: #f6b5b5;
+  --color-rose-50: #262b43;
+  --color-rose-100: #302c45;
+  --color-rose-400: #e66a6a;
+  --color-rose-500: #e05252;
+  --color-rose-600: #e05252;
+  --color-rose-700: #e86b6b;
+  --color-rose-800: #f08f8f;
+
+  --color-emerald-50: #0d3b49;
+  --color-emerald-400: #3dba7a;
+  --color-emerald-500: #3dba7a;
+  --color-emerald-600: #3dba7a;
+  --color-emerald-700: #3dba7a;
+
+  --color-blue-50: #0f3457;
+  --color-blue-100: #14395b;
+  --color-blue-200: #1f4a6b;
+  --color-blue-400: #5f98a9;
+  --color-blue-500: #5f98a9;
+  --color-blue-600: #5f98a9;
+  --color-blue-700: #7fb0bf;
+  --color-blue-800: #9cc3cf;
+  --color-sky-50: #0f3457;
+  --color-sky-700: #7fb0bf;
+
+  --color-amber-50: #283341;
+  --color-amber-100: #33394a;
+  --color-amber-200: #4b4a50;
+  --color-amber-400: #e7bb8d;
+  --color-amber-500: #e7bb8d;
+  --color-amber-600: #e7bb8d;
+  --color-amber-700: #e7bb8d;
+  --color-amber-800: #efcda9;
+  --color-amber-900: #f5dcc2;
+  --color-orange-50: #283341;
+  --color-orange-500: #e7bb8d;
+  --color-orange-700: #e7bb8d;
+
+  --color-violet-50: #1c3057;
+  --color-violet-400: #b892e8;
+  --color-violet-500: #b892e8;
+  --color-violet-600: #b892e8;
+  --color-violet-700: #c6a8ee;
+
+  --surface-gradient: linear-gradient(145deg, rgba(255, 255, 255, 0.055), rgba(8, 48, 85, 0.4));
+  --surface-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035), 0 12px 30px rgba(0, 0, 0, 0.1);
+  --page-gradient: radial-gradient(circle at 82% -10%, rgba(14, 67, 114, 0.58), transparent 34rem),
+    radial-gradient(circle at 12% 105%, rgba(195, 153, 107, 0.08), transparent 30rem);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply text-slate-900 antialiased;
+  background: var(--page-gradient), var(--color-page);
+  background-attachment: fixed;
+}
+
+@layer base {
+  /* HMS: headings in the text face; page titles (PageHeader) in Iceberg. */
+  h1 {
+    font-family: var(--font-title);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
+  h2 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  button {
+    text-wrap: nowrap;
+  }
+}
+
+/* The HMS .card: a faint gradient, a 22% gold line and a soft shadow. */
+@utility surface {
+  background-image: var(--surface-gradient);
+  box-shadow: var(--surface-shadow);
+}
+
+/* The HMS top bar: translucent with a blur. */
+@utility topbar {
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 8px 28px rgba(94, 70, 40, 0.06);
+  backdrop-filter: blur(18px) saturate(130%);
+  .dark & {
+    background: rgba(3, 29, 52, 0.82);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+  }
+}
+
+/* HMS sign-in: the glass panel and the vignette that darkens the swirl toward the edges. */
+@utility auth-panel {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.94), rgba(253, 250, 245, 0.9));
+  box-shadow: 0 30px 80px rgba(94, 70, 40, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(26px) saturate(125%);
+  .dark & {
+    background: linear-gradient(155deg, rgba(7, 42, 72, 0.88), rgba(3, 27, 49, 0.82));
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  }
+}
+@utility hero-vignette {
+  background: radial-gradient(120% 90% at 50% -10%, transparent 0%, transparent 24%, rgba(255, 255, 255, 0.76) 58%, rgba(255, 255, 255, 0.98) 100%);
+  .dark & {
+    background: radial-gradient(120% 90% at 50% -10%, transparent 0%, transparent 24%, rgba(2, 21, 38, 0.72) 58%, rgba(2, 21, 38, 0.98) 100%);
+  }
+}
+
+/* The HMS .kpi-card corner glow, which grows on hover. */
+@utility kpi-glow {
+  &::after {
+    position: absolute;
+    right: -22px;
+    top: -30px;
+    width: 88px;
+    height: 88px;
+    content: '';
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(195, 153, 107, 0.13), transparent 68%);
+    transition: transform 0.25s ease;
+    pointer-events: none;
+  }
+  &:hover::after {
+    transform: scale(1.25);
+  }
+}
+
+::selection {
+  background: rgba(195, 153, 107, 0.35);
+  @apply text-slate-900;
+}
+
+/* HMS scrollbars: thin, navy to gold. */
+::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(rgba(120, 92, 58, 0.65), rgba(167, 127, 78, 0.8));
+  border-radius: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(138, 98, 56, 0.12);
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: linear-gradient(#0e4372, rgba(195, 153, 107, 0.45));
+}
+.dark ::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+/* Visible focus ring for keyboard users on every control. */
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-brand-500;
+}
+
+input[type='date']::-webkit-calendar-picker-indicator {
+  filter: invert(0.45) sepia(0.4);
+  cursor: pointer;
+}
+.dark input[type='date']::-webkit-calendar-picker-indicator {
+  filter: invert(0.7) sepia(0.3);
+}
